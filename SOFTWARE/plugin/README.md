@@ -26,4 +26,4 @@ python3 tools/build_plugins.py M464          # (from WBSps.ca) build, deploy to 
 **Sources.** Technical data and circuit description (manual pages 1-1, 2-1, 2-2); front panel 464-04-003 issue 2
 (the switch positions, layout and insert buttons).
 
-Copyright (c) 2026 Ward-Beck Systems (Ward-Beck.com - Ward-Beck.ca). All rights reserved.
+Copyright (c) 2016 Tony Kuzub, contributor and maintainer (1@like.audio). Licensed under the Apache License, Version 2.0 (http://www.apache.org/licenses/LICENSE-2.0). Ward-Beck Systems is a trademark (Ward-Beck.com - Ward-Beck.ca).

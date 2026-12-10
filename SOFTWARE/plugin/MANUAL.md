@@ -119,4 +119,4 @@ channels pass through.
   JACK, or run with `--backend alsa` (Linux), `coreaudio` (macOS) or `wasapi` (Windows), and pick devices with
   `--input-device` / `--output-device`.
 
-Anthony Peter Kuzub — Ward-Beck Systems is a trademark (Ward-Beck.com - Ward-Beck.ca). Usage and permissions: 1@like.audio
+Anthony Peter Kuzub — Ward-Beck Systems is a trademark (Ward-Beck.com - Ward-Beck.ca). Licensed under the Apache License 2.0; maintainer: 1@like.audio
