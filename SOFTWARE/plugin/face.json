@@ -1,0 +1,242 @@
+{
+ "id": "M464",
+ "model": "M464",
+ "brand": "WBS",
+ "label": "HP / LP Filter",
+ "source": "XTM.WBSps.ca/Filters.WBSps.ca/web/M464.ts",
+ "panel": {
+  "w": 53.54,
+  "top": 178,
+  "bottom": 30,
+  "items": [
+   {
+    "kind": "knob",
+    "key": "hf",
+    "label": "HF CUT",
+    "at": [
+     26.81,
+     154.37
+    ],
+    "d": 12,
+    "cap": "red",
+    "min": 0,
+    "max": 10,
+    "step": 1,
+    "ticks": 11,
+    "scale": [
+     [
+      0,
+      "500"
+     ],
+     [
+      1,
+      "1k"
+     ],
+     [
+      2,
+      "2k"
+     ],
+     [
+      3,
+      "3k"
+     ],
+     [
+      4,
+      "4k"
+     ],
+     [
+      5,
+      "5k"
+     ],
+     [
+      6,
+      "6k"
+     ],
+     [
+      7,
+      "8k"
+     ],
+     [
+      8,
+      "10k"
+     ],
+     [
+      9,
+      "12k"
+     ],
+     [
+      10,
+      "15k"
+     ]
+    ]
+   },
+   {
+    "kind": "text",
+    "at": [
+     26.81,
+     142.6
+    ],
+    "s": "Hz",
+    "size": 2.3
+   },
+   {
+    "kind": "wire",
+    "from": [
+     17,
+     125.98
+    ],
+    "to": [
+     37.31,
+     125.98
+    ]
+   },
+   {
+    "kind": "push",
+    "key": "hf_in",
+    "label": "HF CUT in",
+    "at": [
+     17,
+     125.98
+    ],
+    "d": 8.4,
+    "colour": "black"
+   },
+   {
+    "kind": "text",
+    "at": [
+     9.5,
+     125.98
+    ],
+    "s": "HF",
+    "size": 2.5,
+    "down": true
+   },
+   {
+    "kind": "led",
+    "label": "HF CUT in",
+    "at": [
+     37.31,
+     125.98
+    ],
+    "colour": "red",
+    "when": [
+     "hf_in"
+    ]
+   },
+   {
+    "kind": "knob",
+    "key": "lf",
+    "label": "LF CUT",
+    "at": [
+     26.73,
+     68.75
+    ],
+    "d": 12,
+    "cap": "green",
+    "min": 0,
+    "max": 10,
+    "step": 1,
+    "ticks": 11,
+    "scale": [
+     [
+      0,
+      "27"
+     ],
+     [
+      1,
+      "45"
+     ],
+     [
+      2,
+      "70"
+     ],
+     [
+      3,
+      "100"
+     ],
+     [
+      4,
+      "150"
+     ],
+     [
+      5,
+      "220"
+     ],
+     [
+      6,
+      "330"
+     ],
+     [
+      7,
+      "500"
+     ],
+     [
+      8,
+      "1k"
+     ],
+     [
+      9,
+      "2k"
+     ],
+     [
+      10,
+      "4k"
+     ]
+    ]
+   },
+   {
+    "kind": "text",
+    "at": [
+     26.73,
+     57
+    ],
+    "s": "Hz",
+    "size": 2.3
+   },
+   {
+    "kind": "wire",
+    "from": [
+     17,
+     35.5
+    ],
+    "to": [
+     37.46,
+     35.5
+    ]
+   },
+   {
+    "kind": "push",
+    "key": "lf_in",
+    "label": "LF CUT in",
+    "at": [
+     17,
+     35.5
+    ],
+    "d": 8.4,
+    "colour": "red"
+   },
+   {
+    "kind": "text",
+    "at": [
+     9.5,
+     35.5
+    ],
+    "s": "LF",
+    "size": 2.5,
+    "down": true
+   },
+   {
+    "kind": "led",
+    "label": "LF CUT in",
+    "at": [
+     37.46,
+     35.5
+    ],
+    "colour": "red",
+    "when": [
+     "lf_in"
+    ]
+   }
+  ]
+ }
+}
