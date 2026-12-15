@@ -16,5 +16,5 @@ Im thinking an easy fix&nbsp;
 
 Came from working unit&nbsp;
 
-![M464 - High Pass Low Pass Filter - 35583052 - 01.jpg](<M464 - High Pass Low Pass Filter - 35583052 - 01.jpg>)
-![M464 - High Pass Low Pass Filter - 35583052 - 02.jpg](<M464 - High Pass Low Pass Filter - 35583052 - 02.jpg>)
+![M464 - High Pass Low Pass Filter - 35583052 - 01.jpg](<35583052 - 01.jpg>)
+![M464 - High Pass Low Pass Filter - 35583052 - 02.jpg](<35583052 - 02.jpg>)

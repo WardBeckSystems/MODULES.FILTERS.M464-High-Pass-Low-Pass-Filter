@@ -14,5 +14,5 @@ _Ward Beck M464 filter sets Four of them_
 Ward Beck hi and low pass filter modules x 4. &nbsp;Very comprehensive frequency selection. high filter at 500,1,2,3,4,5,6,8,10,12 or 15 khz.
 low filter at : 27,45,70,100,150,220,330,500,1k,2k, or 4k.
 
-![M464 - High Pass Low Pass Filter - 38865477 - 01.jpg](<M464 - High Pass Low Pass Filter - 38865477 - 01.jpg>)
-![M464 - High Pass Low Pass Filter - 38865477 - 02.jpg](<M464 - High Pass Low Pass Filter - 38865477 - 02.jpg>)
+![M464 - High Pass Low Pass Filter - 38865477 - 01.jpg](<38865477 - 01.jpg>)
+![M464 - High Pass Low Pass Filter - 38865477 - 02.jpg](<38865477 - 02.jpg>)
