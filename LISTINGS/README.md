@@ -4,7 +4,7 @@
 
 ## M460+M460M+M462+M464+M466+M466M+M470C+M472+M473+M479 - Input Module - 1701073734921783
 
-**LIVE** · CA$1,176 · 2026|59-12-14 · Kitchener, ON · [details](<M460 - 1701073734921783/item.md>)
+**ENDED** · CA$1,176 · 2026|59-12-14 · Kitchener, ON · [details](<M460 - 1701073734921783/item.md>)
 
 <a href="M460%20-%201701073734921783/1701073734921783%20-%2001.jpg"><img src="M460%20-%201701073734921783/1701073734921783%20-%2001.jpg" width="200" alt="M460+M460M+M462+M464+M466+M466M+M470C+M472+M473+M479 - Input Module - 1701073734921783 - 01.jpg"></a>
 <a href="M460%20-%201701073734921783/1701073734921783%20-%2002.jpg"><img src="M460%20-%201701073734921783/1701073734921783%20-%2002.jpg" width="200" alt="M460+M460M+M462+M464+M466+M466M+M470C+M472+M473+M479 - Input Module - 1701073734921783 - 02.jpg"></a>
@@ -36,7 +36,7 @@ _and 6 more in [M464 - High Pass Low Pass Filter - 235726062966](<M464 - 2357260
 
 ## M464 - High Pass Low Pass Filter - 35583052
 
-**SOLD** · $32.31 · 2020|53-09-02 · Summerland, Canada · [details](<M464 - 35583052/item.md>)
+**SOLD** · $32.30 · 2020|53-09-01 · Summerland, Canada · [details](<M464 - 35583052/item.md>)
 
 <a href="M464%20-%2035583052/35583052%20-%2001.jpg"><img src="M464%20-%2035583052/35583052%20-%2001.jpg" width="200" alt="M464 - High Pass Low Pass Filter - 35583052 - 01.jpg"></a>
 <a href="M464%20-%2035583052/35583052%20-%2002.jpg"><img src="M464%20-%2035583052/35583052%20-%2002.jpg" width="200" alt="M464 - High Pass Low Pass Filter - 35583052 - 02.jpg"></a>
