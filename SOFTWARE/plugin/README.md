@@ -5,6 +5,10 @@ Manual: [MANUAL.md](MANUAL.md) — the panel, every control, signal flow.
 The Ward-Beck M464 High Pass / Low Pass Filter (1976|9) as a **VST3 / CLAP plugin** with its front panel, and as
 the DSP the **Ward-Beck Audio Tap** can run as an insert.
 
+While an instance is loaded, the plugin checks in with the Ward-Beck Audio Tap on the same computer: every
+30 seconds it posts to `http://127.0.0.1:8467/api/daw` an instance id, the module's model and name, the host
+program's name, the plugin format and the version. With no Tap running, nothing happens.
+
 **Download** the VST3 / CLAP for Windows, macOS and Linux from this repo's [releases](https://github.com/WardBeckSystems/MODULES.FILTERS.M464-High-Pass-Low-Pass-Filter/releases/latest). All Ward-Beck plugins: [Ward-Beck Plugin Core](https://github.com/WardBeckSystems/Ward-Beck-Plugin-Core#plugins).
 
 | Control | Positions | What it does |

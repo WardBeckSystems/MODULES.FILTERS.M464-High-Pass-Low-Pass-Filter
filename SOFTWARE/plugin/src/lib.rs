@@ -2,7 +2,7 @@
 //! Ward-Beck M464 High Pass / Low Pass Filter (1976).
 //!
 //! `dsp` is the signal path on its own (used by the Ward-Beck Audio Tap). With the default feature `vst`
-//! this crate is also a full VST3 / CLAP plugin whose editor is the M464 front panel (drawing 464-04-003).
+//! this crate is also a full VST3 / CLAP (CLever Audio Plug-in) plugin whose editor is the M464 front panel (drawing 464-04-003).
 
 pub mod dsp;
 pub mod filter;
@@ -18,11 +18,11 @@ mod plugin {
     use nih_plug::prelude::*;
     use std::sync::Arc;
 
-    fn hz(v: f32) -> String {
-        if v >= 1000.0 {
-            format!("{} kHz", v / 1000.0)
+    fn frequency_label(frequency: f32) -> String {
+        if frequency >= 1000.0 {
+            format!("{} kHz", frequency / 1000.0)
         } else {
-            format!("{v} Hz")
+            format!("{frequency} Hz")
         }
     }
 
@@ -42,15 +42,15 @@ mod plugin {
 
     impl Default for Params464 {
         fn default() -> Self {
-            let d = Settings::default();
+            let defaults = Settings::default();
             Params464 {
                 editor_state: crate::editor::default_state(),
-                hf_in: BoolParam::new("HF CUT IN", d.hf_in),
-                hf: IntParam::new("HF CUT", d.hf as i32, IntRange::Linear { min: 0, max: 10 })
-                    .with_value_to_string(Arc::new(|i| hz(HF_HZ[i.clamp(0, 10) as usize]))),
-                lf_in: BoolParam::new("LF CUT IN", d.lf_in),
-                lf: IntParam::new("LF CUT", d.lf as i32, IntRange::Linear { min: 0, max: 10 })
-                    .with_value_to_string(Arc::new(|i| hz(LF_HZ[i.clamp(0, 10) as usize]))),
+                hf_in: BoolParam::new("HF CUT IN", defaults.hf_in),
+                hf: IntParam::new("HF CUT", defaults.hf as i32, IntRange::Linear { min: 0, max: 10 })
+                    .with_value_to_string(Arc::new(|position| frequency_label(HF_HZ[position.clamp(0, 10) as usize]))),
+                lf_in: BoolParam::new("LF CUT IN", defaults.lf_in),
+                lf: IntParam::new("LF CUT", defaults.lf as i32, IntRange::Linear { min: 0, max: 10 })
+                    .with_value_to_string(Arc::new(|position| frequency_label(LF_HZ[position.clamp(0, 10) as usize]))),
             }
         }
     }
@@ -60,21 +60,23 @@ mod plugin {
             Settings { lf_in: self.lf_in.value(), lf: self.lf.value() as usize, hf_in: self.hf_in.value(), hf: self.hf.value() as usize }
         }
 
-        /// The same settings from plain parameter values looked up by parameter id (bool 0 / 1, int and enum as
-        /// their index): how a host outside nih-plug (the Pro Tools build) drives the DSP.
-        pub fn settings_from(v: &dyn Fn(&str) -> f32) -> Settings {
-            Settings { lf_in: (v("lf_in") > 0.5), lf: (v("lf").round() as i32) as usize, hf_in: (v("hf_in") > 0.5), hf: (v("hf").round() as i32) as usize }
+        /// The same settings from plain parameter values looked up by parameter id (boolean 0 / 1, integer and enumeration as
+        /// their index): how a host outside nih-plug (the Pro Tools build) drives the DSP (Digital Signal Processing).
+        pub fn settings_from(value_of: &dyn Fn(&str) -> f32) -> Settings {
+            Settings { lf_in: (value_of("lf_in") > 0.5), lf: (value_of("lf").round() as i32) as usize, hf_in: (value_of("hf_in") > 0.5), hf: (value_of("hf").round() as i32) as usize }
         }
     }
 
     pub struct Plugin {
         params: Arc<Params464>,
         dsp: M464,
+        /// The check-in with the Audio Tap on this computer (None until the host first initialises the plug-in).
+        check_in: Option<wbs_panel::CheckIn>,
     }
 
     impl Default for Plugin {
         fn default() -> Self {
-            Plugin { params: Arc::new(Params464::default()), dsp: M464::new(48000.0) }
+            Plugin { params: Arc::new(Params464::default()), dsp: M464::new(48000.0), check_in: None }
         }
     }
 
@@ -97,12 +99,17 @@ mod plugin {
             self.params.clone()
         }
 
-        fn editor(&mut self, _async_executor: AsyncExecutor<Self>) -> Option<Box<dyn Editor>> {
+        fn editor(&mut self, _asynchronous_executor: AsyncExecutor<Self>) -> Option<Box<dyn Editor>> {
             crate::editor::create(self.params.clone())
         }
 
-        fn initialize(&mut self, _layout: &AudioIOLayout, config: &BufferConfig, _context: &mut impl InitContext<Self>) -> bool {
-            self.dsp.set_sample_rate(config.sample_rate);
+        fn initialize(&mut self, _layout: &AudioIOLayout, configuration: &BufferConfig, context: &mut impl InitContext<Self>) -> bool {
+            // once for each instance: a plug-in running in a DAW (Digital Audio Workstation) checks in with the local
+            // Audio Tap, so that the Tap can list it (the posts run on their own thread, never the audio thread)
+            if self.check_in.is_none() {
+                self.check_in = Some(wbs_panel::CheckIn::start("M464", "Hi Pass Lo Pass Filter", wbs_panel::format_of(context.plugin_api()), Self::VERSION));
+            }
+            self.dsp.set_sample_rate(configuration.sample_rate);
             true
         }
 
@@ -110,7 +117,7 @@ mod plugin {
             self.dsp.reset();
         }
 
-        fn process(&mut self, buffer: &mut Buffer, _aux: &mut AuxiliaryBuffers, _context: &mut impl ProcessContext<Self>) -> ProcessStatus {
+        fn process(&mut self, buffer: &mut Buffer, _auxiliary: &mut AuxiliaryBuffers, _context: &mut impl ProcessContext<Self>) -> ProcessStatus {
             self.dsp.set(self.params.settings());
             self.dsp.process(buffer.as_slice());
             ProcessStatus::Normal
@@ -136,13 +143,13 @@ mod plugin {
 
         #[test]
         fn settings_from_matches_settings() {
-            let p = Params464::default();
-            let map = p.param_map();
-            let v = |id: &str| {
-                let (_, ptr, _) = map.iter().find(|(i, _, _)| i == id).expect(id);
-                unsafe { ptr.unmodulated_plain_value() }
+            let parameters = Params464::default();
+            let map = parameters.param_map();
+            let value_of = |id: &str| {
+                let (_, pointer, _) = map.iter().find(|(parameter_id, _, _)| parameter_id == id).expect(id);
+                unsafe { pointer.unmodulated_plain_value() }
             };
-            assert_eq!(format!("{:?}", Params464::settings_from(&v)), format!("{:?}", p.settings()));
+            assert_eq!(format!("{:?}", Params464::settings_from(&value_of)), format!("{:?}", parameters.settings()));
         }
     }
 
