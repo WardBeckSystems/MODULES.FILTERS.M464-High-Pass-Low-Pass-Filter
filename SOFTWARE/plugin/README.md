@@ -1,6 +1,6 @@
 # M464 High Pass / Low Pass Filter: plugin
 
-Manual: [MANUAL.md](MANUAL.md) — the panel, every control, signal flow.
+Manual: [MANUAL.md](MANUAL.md) — the panel, every control, signal flow. Tests: [TEST.md](TEST.md).
 
 The Ward-Beck M464 High Pass / Low Pass Filter (1976|9) as a **VST3 / CLAP plugin** with its front panel, and as
 the DSP the **Ward-Beck Audio Tap** can run as an insert.
@@ -23,7 +23,7 @@ aligned as a 3rd-order Butterworth so every switch position is its -3 dB point a
 
 ```bash
 cargo xtask bundle wbs-m464 --release        # target/bundled/wbs-m464.vst3 and wbs-m464.clap
-cargo test --no-default-features
+cargo test --locked --no-default-features    # the DSP's tests, as the release runs them (all tests: TEST.md)
 python3 tools/build_plugins.py M464          # (from WBSps.ca) build, deploy to ~/.vst3 ~/.clap, load in REAPER
 ```
 
