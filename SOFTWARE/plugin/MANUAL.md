@@ -93,6 +93,13 @@ The same DSP (this crate with `default-features = false`) runs as the **M464** i
 FILTERS rack holds four M464, each beside an M462. The insert filters the first eight channels of a stream; more
 channels pass through.
 
+## Check-in with the Audio Tap
+
+While an instance is loaded in a DAW (Digital Audio Workstation), it tells a Ward-Beck Audio Tap on the same computer
+that it is there: every 30 seconds it sends its model, name, format (VST3, CLAP or standalone), version and the name of
+the host program to `http://127.0.0.1:8467/api/daw`. The XTM's M5212 DOWNLOADS module then lists it. Nothing leaves the
+computer, no audio is sent, and with no Tap running nothing happens.
+
 ## Specifications
 
 | | |
@@ -105,7 +112,7 @@ channels pass through.
 | Filters | 3rd-order Butterworth, 18 dB/octave |
 | Parameters | 4: HF CUT IN, HF CUT, LF CUT IN, LF CUT (all stepped) |
 | Window | 214 × 893 px |
-| Version | 26.12.7 |
+| Version | 26.12.30 |
 | IDs | CLAP `ca.ward-beck.m464`; VST3 class `WBS-M464-HpLpFlt` |
 
 ## Troubleshooting
